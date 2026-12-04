@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEMMSOFT 5.1.1</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #020617;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ================= VIDEO POZADÍ ================= */
+
+#backgroundVideo {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -3;
+    pointer-events: none;
+}
+
+#backgroundOverlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(2, 6, 23, 0.34);
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* ================= HORNÍ LIŠTA ================= */
+
+.topbarContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 25px;
+    background: rgba(17, 24, 39, 0.88);
+    border-bottom: 1px solid rgba(34,197,94,.35);
+}
+
+.topbarContainer.hidden {
+    display: none !important;
+}
+
+.kemmsTop {
+    flex: 0 0 auto;
+    font-size: 32px;
+    font-weight: 900;
+    color: #22c55e;
+    white-space: nowrap;
+}
+
+.vzkazTickerContainer {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    background: rgba(3,7,18,.78);
+    border-left: 3px solid #22c55e;
+    border-right: 3px solid #22c55e;
+    padding: 8px 10px;
+    border-radius: 5px;
+}
+
+.vzkazTicker {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fef08a;
+    padding-left: 100%;
+    animation: tickerLoop 30s linear infinite;
+}
+
+@keyframes tickerLoop {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.topbar {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.topbar button {
+    padding: 11px 18px;
+    margin-left: 7px;
+    border: none;
+    border-radius: 8px;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+}
+
+.topbar button:hover {
+    background: #1a9a4e;
+}
+
+.topbar button.active-nav {
+    background: #166534;
+    border: 1px solid #22c55e;
+}
+
+.topbar button.btn-history {
+    background: #8b5cf6;
+}
+
+.topbar button.btn-history:hover {
+    background: #7c3aed;
+}
+
+.topbar button.btn-history.active-nav {
+    background: #5b21b6;
+    border: 1px solid #a78bfa;
+}
+
+/* ================= HLAVNÍ BANNER ================= */
+
+.header {
+    min-height: 100px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(17,24,39,.78);
+    border-bottom: 2px solid #22c55e;
+    color: #22c55e;
+    font-size: 55px;
+    font-weight: 900;
+    backdrop-filter: blur(4px);
+}
+
+/* ================= HLAVNÍ LAYOUT ================= */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(300px, 1.3fr);
+    gap: 20px;
+    padding: 20px;
+    align-items: start;
+}
+
+.lisGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.rowTop,
+.rowBottom {
+    display: contents;
+}
+
+/* ================= KARTY LISŮ ================= */
+
+.card {
+    min-width: 0;
+    min-height: 260px;
+    padding: 22px 15px;
+    border-radius: 20px;
+    text-align: center;
+    background: rgba(17,24,39,.18);
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(1.5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card.assigned {
+    background: rgba(22,101,52,.26);
+    border-color: rgba(34,197,94,.75);
+}
+
+.card.active {
+    background: rgba(34,197,94,.45) !important;
+    color: #000 !important;
+}
+
+.lis {
+    font-size: 34px;
+    font-weight: 900;
+    color: #6ee7b7;
+    margin-bottom: 15px;
+}
+
+.card .kontakt {
+    width: 100%;
+    font-size: clamp(22px, 2.2vw, 36px);
+    color: #22d3ee;
+    margin-top: 8px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.card .prurez {
+    width: 100%;
+    font-size: clamp(22px, 2.3vw, 38px);
+    color: #fbbf24;
+    margin-top: 10px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.card .jmeno {
+    width: 100%;
+    font-size: clamp(20px, 2vw, 34px);
+    color: #cbd5f5;
+    margin-top: 10px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.card .time {
+    font-size: 20px;
+    color: #cbd5f5;
+    margin-top: 10px;
+}
+
+.hotovo {
+    margin-top: 10px;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #ef4444;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+
+.hotovo:hover {
+    background: #dc2626;
+}
+
+.notifyBtn {
+    margin-top: 15px;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #eab308;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+
+.notifyBtn:hover {
+    background: #ca8a04;
+    color: #fff;
+}
+
+/* ================= FRONT ================= */
+
+.queue {
+    background: rgba(17,24,39,.86);
+    padding: 20px;
+    border-radius: 20px;
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+    border: 1px solid rgba(30,41,59,.95);
+    backdrop-filter: blur(7px);
+}
+
+#productionScreen .queue {
+    padding-bottom: 180px;
+}
+
+.queueTitle {
+    color: #22c55e;
+    margin-bottom: 15px;
+    font-size: 1.7em;
+    font-weight: 800;
+}
+
+.queueItem {
+    padding: 14px;
+    border-bottom: 1px solid #1e293b;
+    margin-bottom: 10px;
+    background: rgba(3,7,18,.82);
+    border-radius: 8px;
+    font-size: 1.15em;
+}
+
+.queueItem b {
+    color: #22d3ee;
+}
+
+.queueItem .time {
+    color: #cbd5f5;
+    font-size: .9em;
+    margin-top: 5px;
+}
+
+.assign {
+    margin-top: 8px;
+}
+
+.assign button {
+    margin: 2px;
+    padding: 6px 9px;
+    border: none;
+    border-radius: 6px;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+
+.assign button:hover {
+    background: #1a9a4e;
+}
+
+.assign .deleteBtn {
+    background: #ef4444;
+}
+
+.assign .deleteBtn:hover {
+    background: #dc2626;
+}
+
+/* ================= INPUTY ================= */
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #1e293b;
+    background: rgba(15,23,42,.9);
+    color: white;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #22c55e;
+}
+
+/* ================= TLAČÍTKA ================= */
+
+.addBtn {
+    width: 100%;
+    padding: 12px;
+    background: #3b82f6;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.addBtn:hover {
+    background: #2563eb;
+}
+
+.vzkazBtn {
+    background: #eab308;
+}
+
+.vzkazBtn:hover {
+    background: #ca8a04;
+}
+
+.xmlBtn {
+    background: #8b5cf6;
+    margin-bottom: 20px;
+}
+
+.xmlBtn:hover {
+    background: #7c3aed;
+}
+
+.excelBtn {
+    background: #16a34a;
+}
+
+.excelBtn:hover {
+    background: #15803d;
+}
+
+.filterApplyBtn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #22c55e;
+    color: #020617;
+    cursor: pointer;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.filterApplyBtn:hover {
+    background: #16a34a;
+    color: white;
+}
+
+.resetFilterBtn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #334155;
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.resetFilterBtn:hover {
+    background: #475569;
+}
+
+/* ================= VZKAZY ================= */
+
+.vzkazSection {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 2px dashed #1e293b;
+}
+
+.vzkazyList {
+    margin-top: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(3,7,18,.75);
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.vzkazItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30,41,59,.88);
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    border-left: 3px solid #eab308;
+}
+
+.vzkazItem span {
+    color: #fef08a;
+    word-break: break-word;
+}
+
+.vzkazItem small {
+    display: block;
+    color: #94a3b8;
+    font-size: .75em;
+}
+
+.vzkazItem button {
+    flex: 0 0 auto;
+    background: #ef4444;
+    border: none;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ================= QR ================= */
+
+.qrSection {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 2px dashed #1e293b;
+    text-align: center;
+}
+
+.qrContainer {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.qrContainer img {
+    display: block;
+    width: 150px;
+    height: 150px;
+}
+
+.production-fixed-qr {
+    position: fixed;
+    bottom: 25px;
+    right: 30px;
+    z-index: 999;
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    border: 2px solid #22c55e;
+    display: none;
+}
+
+.production-fixed-qr img {
+    display: block;
+    width: 130px;
+    height: 130px;
+}
+
+/* ================= REQUEST SCREEN ================= */
+
+#requestsScreen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 50px);
+}
+
+#requestsScreen > div {
+    max-width: 90%;
+    width: 420px;
+    margin: 20px auto;
+    padding: 25px;
+    background: rgba(17,24,39,.9);
+    border-radius: 20px;
+    border: 2px solid #22c55e;
+    backdrop-filter: blur(8px);
+}
+
+#requestsScreen h3 {
+    color: #22c55e;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+}
+
+/* ================= HISTORIE SCREEN ================= */
+
+#historyScreen {
+    padding: 30px;
+    max-width: 1480px;
+    margin: 0 auto;
+}
+
+.historyControls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.quickFilterBar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: rgba(3, 7, 18, 0.78);
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+}
+
+.quickFilterLabel {
+    color: #94a3b8;
+    font-size: 0.92em;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.quickBtn {
+    padding: 6px 12px;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 7px;
+    background: rgba(15, 23, 42, 0.95);
+    color: #e2e8f0;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
+.quickBtn:hover {
+    background: rgba(22, 101, 52, 0.65);
+    border-color: #22c55e;
+}
+
+.historySummary {
+    margin-left: auto;
+    color: #34d399;
+    font-weight: 800;
+    font-size: 0.98em;
+}
+
+.historyFilters {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(130px, 1fr)) auto auto;
+    gap: 10px;
+    margin-bottom: 18px;
+    align-items: center;
+}
+
+.historyFilters input,
+.historyFilters select {
+    margin-bottom: 0;
+}
+
+.historyTableContainer {
+    background: rgba(17,24,39,.88);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(34,197,94,.35);
+    overflow-x: auto;
+}
+
+.historyTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.historyTable th, .historyTable td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.historyTable th {
+    background: rgba(3,7,18,.8);
+    color: #22c55e;
+    font-size: 1.05em;
+    white-space: nowrap;
+}
+
+.historyTable tr:hover {
+    background: rgba(30,41,59,.5);
+}
+
+.production {
+    display: none;
+}
+
+/* ================= MODAL ================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: rgba(2,6,23,.92);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: rgba(15,23,42,.96);
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.modal-jmeno {
+    font-size: 13vw;
+    color: #cbd5f5;
+    font-weight: 900;
+    margin: 1vh 0;
+    line-height: 1.1;
+}
+
+.modal-kontakt {
+    font-size: 9vw;
+    color: #22d3ee;
+    font-weight: 900;
+    margin: 1vh 0;
+}
+
+.modal-prurez {
+    font-size: 7vw;
+    color: #fbbf24;
+    font-weight: 800;
+    margin: 1vh 0;
+}
+
+.modal-lis {
+    font-size: 4vw;
+    font-weight: 800;
+    color: #34d399;
+    margin-bottom: 3vh;
+}
+
+/* ================= RESPONSIVITA ================= */
+
+@media (max-width: 1300px) {
+    .kemmsTop {
+        font-size: 25px;
+    }
+
+    .topbar button {
+        padding: 9px 11px;
+        font-size: .9em;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .queue {
+        max-height: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    .historyFilters {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .topbarContainer {
+        flex-direction: column;
+    }
+
+    .vzkazTickerContainer {
+        width: 100%;
+    }
+
+    .topbar {
+        white-space: normal;
+        text-align: center;
+    }
+
+    .topbar button {
+        margin: 3px;
+    }
+
+    .lisGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .header {
+        font-size: 32px;
+        min-height: 70px;
+    }
+
+    .card {
+        min-height: 220px;
+    }
+
+    .historySummary {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .historyFilters {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .lisGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .layout {
+        padding: 10px;
+    }
+
+    .production-fixed-qr {
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .production-fixed-qr img {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+
+/* ================= ELEGANTNÍ ZIMNÍ / VÁNOČNÍ DESIGN ================= */
+
+#backgroundOverlay {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(153, 27, 27, 0.10), transparent 55%),
+        linear-gradient(180deg, rgba(6, 24, 19, 0.24), rgba(2, 6, 23, 0.36));
+}
+
+.snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.topbarContainer {
+    background: rgba(10, 18, 28, 0.42);
+    border-bottom: 1px solid rgba(217, 119, 6, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.kemmsTop {
+    color: #f3e8c8;
+    letter-spacing: 0.5px;
+}
+
+.kemmsTop::after {
+    content: "  ·  Vánoční edice";
+    font-size: 0.52em;
+    font-weight: 600;
+    color: #eab308;
+    vertical-align: middle;
+}
+
+.vzkazTickerContainer {
+    background: rgba(15, 23, 42, 0.36);
+    border-left: 3px solid #d97706;
+    border-right: 3px solid #d97706;
+}
+
+.vzkazTicker {
+    color: #fde68a;
+}
+
+.header {
+    background: linear-gradient(180deg, rgba(15, 28, 24, 0.34), rgba(10, 18, 28, 0.38));
+    border-bottom: 1px solid rgba(217, 119, 6, 0.5);
+    color: #f8fafc;
+    font-size: clamp(30px, 3.6vw, 50px);
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(2px);
+}
+
+.card {
+    background: rgba(12, 20, 32, 0.18);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(1.5px);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card.assigned {
+    background: linear-gradient(165deg, rgba(20, 65, 46, 0.26), rgba(76, 18, 24, 0.22));
+    border: 1px solid rgba(234, 179, 8, 0.68);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(234, 179, 8, 0.15);
+}
+
+.lis {
+    color: #fcd34d;
+    letter-spacing: 1px;
+}
+
+.queue {
+    background: rgba(11, 18, 29, 0.90);
+    border: 1px solid rgba(217, 119, 6, 0.32);
+}
+
+.queueTitle {
+    color: #fcd34d;
+}
+
+.queueItem {
+    border-left: 3px solid rgba(217, 119, 6, 0.75);
+}
+
+.historyTableContainer {
+    background: rgba(11, 18, 29, 0.90);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.historyTable th {
+    color: #fcd34d;
+}
+
+#requestsScreen > div {
+    background: rgba(11, 18, 29, 0.94);
+    border: 1px solid rgba(234, 179, 8, 0.55);
+}
+
+.modal-content {
+    background: radial-gradient(circle at top, rgba(69, 16, 22, 0.95), rgba(10, 18, 28, 0.98));
+    border: 2px solid rgba(234, 179, 8, 0.75);
+}
+
+.production-fixed-qr {
+    border: 2px solid rgba(234, 179, 8, 0.75);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= VIDEO ================= -->
+
+<video id="backgroundVideo" autoplay muted loop playsinline>
+    <source src="pozadi.mp4" type="video/mp4">
+</video>
+
+<div id="backgroundOverlay"></div>
+<canvas id="snowCanvas" class="snow-canvas"></canvas>
+
+
+<!-- ================= TOPBAR ================= -->
+
+<div class="topbarContainer" id="mainTopbarContainer">
+
+    <div class="kemmsTop">
+        KEMMSOFT BETA 5.1.1
+    </div>
+
+    <div class="vzkazTickerContainer">
+        <div class="vzkazTicker" id="tickerText">
+            Žádné nové vzkazy.
+        </div>
+    </div>
+
+    <div class="topbar">
+
+        <button id="nav-setup"
+                class="active-nav"
+                onclick="setupMode()">
+            Nastavení
+        </button>
+
+        <button id="nav-production"
+                onclick="productionMode()">
+            Výrobní obrazovka
+        </button>
+
+        <button id="nav-requests"
+                onclick="requestsMode()">
+            Zadání požadavku
+        </button>
+
+        <button id="nav-history"
+                class="btn-history"
+                onclick="historyMode()">
+            Historie
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= BANNER ================= -->
+
+<div class="header" id="mainHeader">
+    Čekám na přiřazení prvního lisu...
+</div>
+
+
+<!-- =====================================================
+     SETUP
+     ===================================================== -->
+
+<div id="setupScreen">
+
+    <div class="layout">
+
+        <div>
+
+            <!-- 8 KARET LISŮ -->
+            <div class="lisGrid">
+
+                <div class="rowTop" id="rowTop"></div>
+
+                <div class="rowBottom" id="rowBottom"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FRONT -->
+        <div class="queue">
+
+            <div class="queueTitle">
+                Nadcházející požadavky
+            </div>
+
+            <div id="queueList"></div>
+
+            <h4>
+                Přidat nový požadavek
+            </h4>
+
+            <input id="setupKontakt"
+                   placeholder="Číslo kontaktu">
+
+            <input id="setupPrurez"
+                   placeholder="Průřez">
+
+            <input id="setupJmeno"
+                   placeholder="Jméno">
+
+            <button class="addBtn"
+                    onclick="addRequestSetup()">
+                Odeslat požadavek
+            </button>
+
+
+            <div class="vzkazSection">
+
+                <h4>
+                    Napsat vzkaz na tabuli
+                </h4>
+
+                <input id="setupVzkaz"
+                       placeholder="Text vzkazu...">
+
+                <button class="addBtn vzkazBtn"
+                        onclick="sendVzkaz('setupVzkaz')">
+                    Odeslat vzkaz
+                </button>
+
+                <h4 style="margin-top:15px;margin-bottom:5px;">
+                    Aktivní vzkazy na tabuli:
+                </h4>
+
+                <div class="vzkazyList"
+                     id="setupVzkazyList">
+                    Žádné aktivní vzkazy
+                </div>
+
+            </div>
+
+
+            <div class="qrSection">
+
+                <h4>
+                    QR kód pro zadání požadavku
+                </h4>
+
+                <div class="qrContainer">
+
+                    <img id="qrCodeImg"
+                         src=""
+                         alt="QR Kód">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PRODUCTION
+     ===================================================== -->
+
+<div id="productionScreen"
+     class="production">
+
+    <div class="layout">
+
+        <div>
+
+            <div class="lisGrid">
+
+                <div class="rowTop"
+                     id="prodTop"></div>
+
+                <div class="rowBottom"
+                     id="prodBottom"></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="queue">
+
+            <div class="queueTitle">
+                Nadcházející požadavky
+            </div>
+
+            <div id="prodQueue"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     REQUEST
+     ===================================================== -->
+
+<div id="requestsScreen"
+     class="production">
+
+    <div>
+
+        <h3>
+            Zadání požadavku
+        </h3>
+
+        <input id="kontakt"
+               placeholder="Číslo kontaktu">
+
+        <input id="prurez"
+               placeholder="Průřez">
+
+        <input id="jmeno"
+               placeholder="Jméno">
+
+        <button class="addBtn"
+                onclick="addRequest()">
+            Odeslat požadavek
+        </button>
+
+
+        <div class="vzkazSection">
+
+            <h4>
+                Napsat vzkaz na tabuli
+            </h4>
+
+            <input id="reqVzkaz"
+                   placeholder="Text vzkazu...">
+
+            <button class="addBtn vzkazBtn"
+                    onclick="sendVzkaz('reqVzkaz')">
+                Odeslat vzkaz
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     HISTORIE
+     ===================================================== -->
+
+<div id="historyScreen" class="production">
+
+    <div class="historyControls">
+        <h2 style="color: #8b5cf6; margin: 0;">📜 Historie zadaných požadavků</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="addBtn excelBtn" style="width: auto; padding: 10px 20px; margin: 0;" onclick="exportHistoryToExcel()">
+                📊 Export do Excelu (řádky)
+            </button>
+            <button type="button" class="addBtn xmlBtn" style="width: auto; padding: 10px 20px; margin: 0;" onclick="exportToXML()">
+                📥 Exportovat do XML
+            </button>
+        </div>
+    </div>
+
+    <div class="historyTableContainer">
+        <div class="quickFilterBar">
+            <span class="quickFilterLabel">Rychlý přehled:</span>
+            <button type="button" class="quickBtn" onclick="applyQuickDateFilter('today')">Dnes</button>
+            <button type="button" class="quickBtn" onclick="applyQuickDateFilter('24h')">Posledních 24 h</button>
+            <button type="button" class="quickBtn" onclick="resetHistoryFilters()">Vše</button>
+
+            <div class="historySummary" id="historySummary">
+                Záznamů: 0 | Celkem na lisu: 0 min
+            </div>
+        </div>
+
+        <div class="historyFilters">
+            <input type="text" id="filterDatum" placeholder="Datum (např. 03.12.26)">
+            <input type="text" id="filterKontakt" placeholder="Kontakt...">
+            <input type="text" id="filterPrurez" placeholder="Průřez...">
+            <input type="text" id="filterJmeno" placeholder="Jméno...">
+            <select id="filterLis">
+                <option value="">Všechny lisy</option>
+                <option value="1">LIS 1</option>
+                <option value="2">LIS 2</option>
+                <option value="3">LIS 3</option>
+                <option value="4">LIS 4</option>
+                <option value="5">LIS 5</option>
+                <option value="6">LIS 6</option>
+                <option value="7">LIS 7</option>
+                <option value="8">LIS 8</option>
+            </select>
+            <button type="button" class="filterApplyBtn" onclick="applyHistoryFilters()">🔍 Filtrovat</button>
+            <button type="button" class="resetFilterBtn" onclick="resetHistoryFilters()">Vymazat filtr</button>
+        </div>
+
+        <table class="historyTable">
+            <thead>
+                <tr>
+                    <th>Datum zadání</th>
+                    <th>Kontakt</th>
+                    <th>Průřez</th>
+                    <th>Jméno</th>
+                    <th>Lis</th>
+                    <th>Čas zadání</th>
+                    <th>Čas na lisu</th>
+                    <th>Čas odejmutí</th>
+                    <th>Doba na lisu</th>
+                </tr>
+            </thead>
+            <tbody id="historyTableBody">
+                <tr>
+                    <td colspan="9" style="text-align:center; color: #94a3b8;">Žádná historie k zobrazení.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<!-- ================= FIXNÍ QR ================= -->
+
+<div id="productionFixedQrContainer"
+     class="production-fixed-qr">
+
+    <img id="prodQrCodeImg"
+         src=""
+         alt="QR Kód">
+
+</div>
+
+
+<!-- ================= MODAL ================= -->
+
+<div id="requestModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <div id="modalLis"
+             class="modal-lis">
+            LIS X
+        </div>
+
+        <div id="modalJmeno"
+             class="modal-jmeno">
+            ---
+        </div>
+
+        <div id="modalKontakt"
+             class="modal-kontakt">
+            ---
+        </div>
+
+        <div id="modalPrurez"
+             class="modal-prurez">
+            ---
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FIREBASE & SCRIPT
+     ===================================================== -->
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    push,
+    set,
+    onValue,
+    remove
+} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAhiCfh-Di_NdPO5rGM7CZFQGaSymcdWxI",
+    authDomain: "lisyweb-df6d9.firebaseapp.com",
+    databaseURL: "https://lisyweb-df6d9-default-rtdb.firebaseio.com/",
+    projectId: "lisyweb-df6d9"
+};
+
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const LIS_COUNT = 8;
+
+let lisy = [];
+let pozadavky = [];
+let historieList = [];
+let lastLisy = [];
+let currentScreen = "setup";
+let modalTimer = null;
+let quickRangeMode = "all";
+
+let audioCtx = null;
+
+
+/* ================= POMOCNÉ ================= */
+
+function emptyLis() {
+    return {
+        kontakt: "",
+        prurez: "",
+        jmeno: "",
+        time: "",
+        datumZadani: "",
+        timeZadani: "",
+        timeNaLisu: "",
+        timestampNaLisu: null
+    };
+}
+
+function timeNow() {
+    return new Date().toLocaleTimeString(
+        'cs-CZ',
+        {
+            hour: '2-digit',
+            minute: '2-digit'
+        }
+    );
+}
+
+function dateNow() {
+    const d = new Date();
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = String(d.getFullYear()).slice(-2);
+    return `${day}.${month}.${year}`;
+}
+
+function stripDiacritics(str) {
+    return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
+
+function normalizeDateParts(str) {
+    const clean = String(str || "").trim().toLowerCase().replace(/\s+/g, "");
+    if (!clean) return { raw: "", noZeros: "", dmy: null };
+
+    const noZeros = clean.replace(/(^|[.\-/])0+(\d)/g, "$1$2");
+
+    // Match D.M.YY or D.M.YYYY or D.M.
+    let m = clean.match(/^(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\.?$/);
+    if (m) {
+        const d = Number(m[1]);
+        const mo = Number(m[2]);
+        let y = m[3] ? String(m[3]) : "";
+        if (y.length === 4) y = y.slice(-2);
+        return { raw: clean, noZeros, dmy: { d, mo, y } };
+    }
+
+    // Match YYYY-MM-DD
+    m = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) {
+        return {
+            raw: clean,
+            noZeros,
+            dmy: { d: Number(m[3]), mo: Number(m[2]), y: m[1].slice(-2) }
+        };
+    }
+
+    return { raw: clean, noZeros, dmy: null };
+}
+
+function matchesDateFilter(recordDateStr, filterDateStr) {
+    if (!filterDateStr) return true;
+    const f = normalizeDateParts(filterDateStr);
+    const r = normalizeDateParts(recordDateStr);
+
+    if (f.dmy && r.dmy) {
+        if (f.dmy.d !== r.dmy.d || f.dmy.mo !== r.dmy.mo) return false;
+        if (f.dmy.y && r.dmy.y && f.dmy.y !== r.dmy.y) return false;
+        return true;
+    }
+
+    return r.noZeros.includes(f.noZeros) || r.raw.includes(f.raw);
+}
+
+function normalizePrurez(str) {
+    return String(str || "")
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(/,/g, ".");
+}
+
+function formatDurationMinutes(totalMinutes) {
+    if (totalMinutes === null || totalMinutes === undefined || Number.isNaN(totalMinutes) || totalMinutes < 0) {
+        return "---";
+    }
+    const mins = Math.round(totalMinutes);
+    const hours = Math.floor(mins / 60);
+    const remMins = mins % 60;
+    if (hours > 0) {
+        return `${hours} h ${remMins} min`;
+    }
+    return `${remMins} min`;
+}
+
+function parseHHMMToMinutes(str) {
+    if (!str || typeof str !== "string") return null;
+    const match = str.trim().match(/^(\d{1,2}):(\d{2})$/);
+    if (!match) return null;
+    const h = Number(match[1]);
+    const m = Number(match[2]);
+    if (h > 23 || m > 59) return null;
+    return h * 60 + m;
+}
+
+function getDurationMinutes(item) {
+    if (typeof item.timestampNaLisu === "number" && typeof item.timestampOdejmuti === "number") {
+        const diffMs = item.timestampOdejmuti - item.timestampNaLisu;
+        if (diffMs >= 0) {
+            return diffMs / 60000;
+        }
+    }
+
+    const startMin = parseHHMMToMinutes(item.timeNaLisu);
+    const endMin = parseHHMMToMinutes(item.timeOdejmuti);
+    if (startMin !== null && endMin !== null) {
+        let diffMin = endMin - startMin;
+        if (diffMin < 0) diffMin += 24 * 60;
+        return diffMin;
+    }
+
+    return null;
+}
+
+function getDobaNaLisu(item) {
+    const mins = getDurationMinutes(item);
+    return formatDurationMinutes(mins);
+}
+
+
+/* ================= AUDIO ================= */
+
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+}
+
+document.addEventListener('click', initAudio, { once: false });
+
+
+/* ================= REŽIMY ================= */
+
+window.setupMode = function() {
+    initAudio();
+    currentScreen = "setup";
+
+    document.getElementById("setupScreen").style.display = "block";
+    document.getElementById("productionScreen").style.display = "none";
+    document.getElementById("requestsScreen").style.display = "none";
+    document.getElementById("historyScreen").style.display = "none";
+
+    document.getElementById("productionFixedQrContainer").style.display = "none";
+    document.getElementById("mainTopbarContainer").classList.remove("hidden");
+
+    document.getElementById("nav-setup").style.display = "inline-block";
+    document.getElementById("nav-production").style.display = "inline-block";
+    document.getElementById("nav-requests").style.display = "inline-block";
+    document.getElementById("nav-history").style.display = "inline-block";
+
+    updateActiveNav("nav-setup");
+};
+
+
+window.productionMode = function() {
+    initAudio();
+    currentScreen = "production";
+
+    document.getElementById("setupScreen").style.display = "none";
+    document.getElementById("productionScreen").style.display = "block";
+    document.getElementById("requestsScreen").style.display = "none";
+    document.getElementById("historyScreen").style.display = "none";
+
+    document.getElementById("productionFixedQrContainer").style.display = "block";
+    document.getElementById("mainTopbarContainer").classList.remove("hidden");
+
+    document.getElementById("nav-setup").style.display = "none";
+    document.getElementById("nav-production").style.display = "inline-block";
+    document.getElementById("nav-requests").style.display = "none";
+    document.getElementById("nav-history").style.display = "none";
+
+    updateActiveNav("nav-production");
+};
+
+
+window.requestsMode = function() {
+    initAudio();
+    currentScreen = "requests";
+
+    document.getElementById("setupScreen").style.display = "none";
+    document.getElementById("productionScreen").style.display = "none";
+    document.getElementById("requestsScreen").style.display = "flex";
+    document.getElementById("historyScreen").style.display = "none";
+
+    document.getElementById("productionFixedQrContainer").style.display = "none";
+
+    if (window.location.hash === "#requests") {
+        document.getElementById("mainTopbarContainer").classList.add("hidden");
+    } else {
+        document.getElementById("mainTopbarContainer").classList.remove("hidden");
+        document.getElementById("nav-setup").style.display = "none";
+        document.getElementById("nav-production").style.display = "none";
+        document.getElementById("nav-requests").style.display = "inline-block";
+        document.getElementById("nav-history").style.display = "none";
+    }
+
+    updateActiveNav("nav-requests");
+};
+
+
+window.historyMode = function() {
+    initAudio();
+    currentScreen = "history";
+
+    document.getElementById("setupScreen").style.display = "none";
+    document.getElementById("productionScreen").style.display = "none";
+    document.getElementById("requestsScreen").style.display = "none";
+    document.getElementById("historyScreen").style.display = "block";
+
+    document.getElementById("productionFixedQrContainer").style.display = "none";
+    document.getElementById("mainTopbarContainer").classList.remove("hidden");
+
+    document.getElementById("nav-setup").style.display = "inline-block";
+    document.getElementById("nav-production").style.display = "inline-block";
+    document.getElementById("nav-requests").style.display = "inline-block";
+    document.getElementById("nav-history").style.display = "inline-block";
+
+    updateActiveNav("nav-history");
+    renderHistoryTable();
+};
+
+
+function updateActiveNav(activeId) {
+    ["nav-setup", "nav-production", "nav-requests", "nav-history"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.remove("active-nav");
+    });
+
+    const activeBtn = document.getElementById(activeId);
+    if (activeBtn) activeBtn.classList.add("active-nav");
+}
+
+
+/* ================= ZNĚLKA ================= */
+
+window.playTone = function() {
+    try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const nyni = audioCtx.currentTime;
+
+        function hrajTon(frekvence, startZpozdeni, delka, hlasitost) {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(frekvence, nyni + startZpozdeni);
+            gainNode.gain.setValueAtTime(0, nyni + startZpozdeni);
+            gainNode.gain.linearRampToValueAtTime(hlasitost, nyni + startZpozdeni + 0.05);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, nyni + startZpozdeni + delka);
+
+            osc.start(nyni + startZpozdeni);
+            osc.stop(nyni + startZpozdeni + delka);
+        }
+
+        hrajTon(261.63, 0.0, 1.2, 0.60);
+        hrajTon(329.63, 0.08, 1.4, 0.55);
+        hrajTon(392.00, 0.15, 1.6, 0.50);
+        hrajTon(523.25, 0.22, 1.8, 0.40);
+
+    } catch(e) {
+        console.log("Audio API blokováno", e);
+    }
+};
+
+
+/* ================= BANNER ================= */
+
+function updateMainHeaderDisplay(text) {
+    const header = document.getElementById("mainHeader");
+    if (!header) return;
+    header.innerText = text;
+}
+
+onValue(ref(db, 'lisy/posledni_akce'), snap => {
+    const text = snap.val();
+    if (text) {
+        updateMainHeaderDisplay(text);
+    }
+});
+
+
+/* ================= VZKAZY ================= */
+
+window.sendVzkaz = function(inputId) {
+    const inputEl = document.getElementById(inputId);
+    if (!inputEl) return;
+
+    const textvzkazu = inputEl.value.trim();
+    if (!textvzkazu) return;
+
+    const novyVzkazRef = push(ref(db, 'vzkazy_list'));
+    set(novyVzkazRef, {
+        text: textvzkazu,
+        time: Date.now()
+    });
+
+    inputEl.value = "";
+};
+
+window.deleteVzkaz = function(key) {
+    remove(ref(db, 'vzkazy_list/' + key));
+};
+
+onValue(ref(db, 'vzkazy_list'), snap => {
+    const data = snap.val();
+    const ticker = document.getElementById("tickerText");
+    const listEl = document.getElementById("setupVzkazyList");
+
+    if (!ticker) return;
+
+    if (data) {
+        const vzkazyPole = Object.entries(data)
+            .map(([key, val]) => ({ ...val, key }))
+            .sort((a,b) => b.time - a.time);
+
+        let tickerText = "⚠️ ";
+
+        vzkazyPole.forEach((v, index) => {
+            const cas = new Date(v.time).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+            tickerText += `VZKAZ: ${v.text} (${cas}) `;
+            if (index < vzkazyPole.length - 1) {
+                tickerText += `    *** `;
+            }
+        });
+
+        ticker.innerText = tickerText;
+
+        if (listEl) {
+            listEl.innerHTML = "";
+            vzkazyPole.forEach(v => {
+                const cas = new Date(v.time).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+                listEl.innerHTML += `
+                    <div class="vzkazItem">
+                        <div>
+                            <span>${v.text}</span>
+                            <small>Odesláno: ${cas}</small>
+                        </div>
+                        <button onclick="deleteVzkaz('${v.key}')">❌</button>
+                    </div>
+                `;
+            });
+        }
+    } else {
+        ticker.innerText = "Žádné nové vzkazy.";
+        if (listEl) {
+            listEl.innerHTML = '<div style="color:#94a3b8;padding:10px;">Žádné aktivní vzkazy</div>';
+        }
+    }
+});
+
+
+/* ================= MODAL & PROZVONĚNÍ ================= */
+
+function showModal(lisNum, kontakt, prurez, jmeno) {
+    if (currentScreen !== "production") return;
+
+    const modal = document.getElementById("requestModal");
+    if (!modal) return;
+
+    document.getElementById("modalLis").innerText = `LIS ${lisNum}`;
+    document.getElementById("modalJmeno").innerText = jmeno || "---";
+    document.getElementById("modalKontakt").innerText = kontakt || "---";
+    document.getElementById("modalPrurez").innerText = prurez || "---";
+
+    modal.style.display = "flex";
+
+    if (modalTimer) clearTimeout(modalTimer);
+    modalTimer = setTimeout(() => {
+        modal.style.display = "none";
+    }, 10000);
+}
+
+window.notifyLis = function(index) {
+    const item = lisy[index];
+    if (!item || !item.kontakt) return;
+
+    set(ref(db, 'lisy/prozvonit'), {
+        lis: index + 1,
+        kontakt: item.kontakt,
+        prurez: item.prurez,
+        jmeno: item.jmeno,
+        timestamp: Date.now()
+    });
+};
+
+onValue(ref(db, 'lisy/prozvonit'), snap => {
+    const data = snap.val();
+    if (!data) return;
+
+    if (currentScreen === "production") {
+        showModal(data.lis, data.kontakt, data.prurez, data.jmeno);
+        window.playTone();
+    }
+});
+
+
+/* ================= LISY ================= */
+
+onValue(ref(db,'lisy'), async snap => {
+    const data = snap.val();
+    let currentLisy = [];
+
+    for (let i = 0; i < LIS_COUNT; i++) {
+        if (data && data[i]) {
+            currentLisy.push(data[i]);
+        } else {
+            currentLisy.push(emptyLis());
+        }
+    }
+
+    for (let i = 0; i < LIS_COUNT; i++) {
+        const lis = currentLisy[i] || emptyLis();
+        const oldLis = lastLisy[i] || emptyLis();
+
+        const hasContact = !!lis.kontakt;
+        const dataChanged = (
+            hasContact &&
+            (oldLis.kontakt !== lis.kontakt || oldLis.prurez !== lis.prurez || oldLis.jmeno !== lis.jmeno)
+        );
+
+        if (hasContact && dataChanged) {
+            showModal(i + 1, lis.kontakt, lis.prurez, lis.jmeno);
+            window.playTone();
+        }
+    }
+
+    lisy = currentLisy;
+    lastLisy = JSON.parse(JSON.stringify(lisy));
+
+    renderAll();
+});
+
+
+/* ================= POŽADAVKY ================= */
+
+onValue(ref(db,'pozadavky'), snap => {
+    const data = snap.val();
+
+    pozadavky = data
+        ? Object.entries(data)
+            .map(([k,v]) => ({ ...v, key: k }))
+            .sort((a,b) => a.timestamp - b.timestamp)
+        : [];
+
+    renderAll();
+});
+
+
+/* ================= HISTORIE DATA ================= */
+
+onValue(ref(db, 'historie'), snap => {
+    const data = snap.val();
+
+    historieList = data
+        ? Object.entries(data)
+            .map(([k,v]) => ({ ...v, key: k }))
+            .sort((a,b) => (b.timestampOdejmuti || 0) - (a.timestampOdejmuti || 0))
+        : [];
+
+    renderHistoryTable();
+});
+
+
+/* ================= ODESLÁNÍ POŽADAVKU ================= */
+
+window.addRequest = function() {
+    const k = document.getElementById("kontakt").value.trim();
+    const p = document.getElementById("prurez").value.trim();
+    const j = document.getElementById("jmeno").value.trim();
+
+    if (!k && !p && !j) return;
+
+    const casTecka = timeNow();
+    const dnesniDatum = dateNow();
+    const novyRef = push(ref(db, 'pozadavky'));
+
+    set(novyRef, {
+        kontakt: k,
+        prurez: p,
+        jmeno: j,
+        datumZadani: dnesniDatum,
+        timeZadani: casTecka,
+        timestamp: Date.now()
+    });
+
+    document.getElementById("kontakt").value = "";
+    document.getElementById("prurez").value = "";
+    document.getElementById("jmeno").value = "";
+};
+
+window.addRequestSetup = function() {
+    const k = document.getElementById("setupKontakt").value.trim();
+    const p = document.getElementById("setupPrurez").value.trim();
+    const j = document.getElementById("setupJmeno").value.trim();
+
+    if (!k && !p && !j) return;
+
+    const casTecka = timeNow();
+    const dnesniDatum = dateNow();
+    const novyRef = push(ref(db, 'pozadavky'));
+
+    set(novyRef, {
+        kontakt: k,
+        prurez: p,
+        jmeno: j,
+        datumZadani: dnesniDatum,
+        timeZadani: casTecka,
+        timestamp: Date.now()
+    });
+
+    document.getElementById("setupKontakt").value = "";
+    document.getElementById("setupPrurez").value = "";
+    document.getElementById("setupJmeno").value = "";
+};
+
+
+/* ================= PŘIŘAZENÍ / DOKONČENÍ / MAZÁNÍ ================= */
+
+window.assignToLis = function(lisIndex, key) {
+    const pozadavek = pozadavky.find(p => p.key === key);
+    if (!pozadavek) return;
+
+    const nowTs = Date.now();
+    const cas = timeNow();
+    const dnesniDatum = pozadavek.datumZadani || dateNow();
+    const novyLis = {
+        kontakt: pozadavek.kontakt || "",
+        prurez: pozadavek.prurez || "",
+        jmeno: pozadavek.jmeno || "",
+        datumZadani: dnesniDatum,
+        timeZadani: pozadavek.timeZadani || cas,
+        timeNaLisu: cas,
+        timestampNaLisu: nowTs
+    };
+
+    set(ref(db, `lisy/${lisIndex}`), novyLis);
+
+    const nazevAkce = `LIS ${lisIndex + 1}: ${pozadavek.kontakt || 'bez kontaktu'}`;
+    set(ref(db, 'lisy/posledni_akce'), nazevAkce);
+
+    remove(ref(db, `pozadavky/${key}`));
+};
+
+window.finishLis = function(lisIndex) {
+    const item = lisy[lisIndex];
+    if (!item || !item.kontakt) return;
+
+    const nowTs = Date.now();
+    const casOdejmuti = timeNow();
+    const novyHistRef = push(ref(db, 'historie'));
+
+    set(novyHistRef, {
+        kontakt: item.kontakt,
+        prurez: item.prurez,
+        jmeno: item.jmeno,
+        lis: lisIndex + 1,
+        datumZadani: item.datumZadani || dateNow(),
+        timeZadani: item.timeZadani || "",
+        timeNaLisu: item.timeNaLisu || "",
+        timestampNaLisu: typeof item.timestampNaLisu === "number" ? item.timestampNaLisu : null,
+        timeOdejmuti: casOdejmuti,
+        timestampOdejmuti: nowTs
+    });
+
+    set(ref(db, `lisy/${lisIndex}`), emptyLis());
+};
+
+window.deleteRequest = function(key) {
+    remove(ref(db, `pozadavky/${key}`));
+};
+
+
+/* ================= VYKRESLENÍ (RENDER) ================= */
+
+function renderCards(topContainerId, bottomContainerId, isProduction = false) {
+    const topContainer = document.getElementById(topContainerId);
+    const bottomContainer = document.getElementById(bottomContainerId);
+
+    if (!topContainer || !bottomContainer) return;
+
+    let topHtml = "";
+    let bottomHtml = "";
+
+    for (let i = 0; i < LIS_COUNT; i++) {
+        const item = lisy[i] || emptyLis();
+        const hasData = !!item.kontakt;
+        const assignedClass = hasData ? "assigned" : "";
+
+        let buttonHtml = "";
+        if (hasData && !isProduction) {
+            buttonHtml = `
+                <button class="notifyBtn" onclick="notifyLis(${i})">🔔 Prozvonit</button>
+                <button class="hotovo" onclick="finishLis(${i})">Hotovo</button>
+            `;
+        } else if (hasData && isProduction) {
+            buttonHtml = '';
+        }
+
+        const cardHtml = `
+            <div class="card ${assignedClass}">
+                <div class="lis">LIS ${i + 1}</div>
+                <div class="kontakt">${item.kontakt || "---"}</div>
+                <div class="prurez">${item.prurez || "---"}</div>
+                <div class="jmeno">${item.jmeno || "---"}</div>
+                <div class="time">${item.timeNaLisu ? "Na lisu: " + item.timeNaLisu : ""}</div>
+                ${buttonHtml}
+            </div>
+        `;
+
+        if (i < 4) {
+            topHtml += cardHtml;
+        } else {
+            bottomHtml += cardHtml;
+        }
+    }
+
+    topContainer.innerHTML = topHtml;
+    bottomContainer.innerHTML = bottomHtml;
+}
+
+function renderQueue(containerId, showActions = true) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    if (pozadavky.length === 0) {
+        container.innerHTML = '<div style="color:#94a3b8;padding:10px;">Žádné požadavky ve frontě</div>';
+        return;
+    }
+
+    let html = "";
+    pozadavky.forEach(p => {
+        let assignButtons = "";
+        if (showActions) {
+            let lisBtns = "";
+            for (let i = 0; i < LIS_COUNT; i++) {
+                lisBtns += `<button onclick="assignToLis(${i}, '${p.key}')">L${i + 1}</button>`;
+            }
+            assignButtons = `
+                <div class="assign">
+                    ${lisBtns}
+                    <button class="deleteBtn" onclick="deleteRequest('${p.key}')">❌</button>
+                </div>
+            `;
+        }
+
+        html += `
+            <div class="queueItem">
+                <div><b>${p.kontakt || "---"}</b> | ${p.prurez || "---"} | ${p.jmeno || "---"}</div>
+                <div class="time">Zadáno: ${p.timeZadani || "---"}</div>
+                ${assignButtons}
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+function getFilteredHistory() {
+    const fDatumRaw = (document.getElementById("filterDatum")?.value || "").trim();
+    const fKontakt = (document.getElementById("filterKontakt")?.value || "").trim().toLowerCase().replace(/\s+/g, "");
+    const fPrurez = normalizePrurez(document.getElementById("filterPrurez")?.value || "");
+    const fJmeno = stripDiacritics((document.getElementById("filterJmeno")?.value || "").trim());
+    const fLis = (document.getElementById("filterLis")?.value || "").trim();
+
+    return historieList.filter(h => {
+        if (quickRangeMode === "24h") {
+            const ts = h.timestampOdejmuti || 0;
+            if (!ts || (Date.now() - ts) > 24 * 60 * 60 * 1000) return false;
+        }
+
+        const kontakt = String(h.kontakt || "").toLowerCase().replace(/\s+/g, "");
+        const prurez = normalizePrurez(h.prurez);
+        const jmeno = stripDiacritics(h.jmeno);
+        const lisNum = String(h.lis ?? "").replace(/^(LIS|L)\s*/i, "").trim();
+
+        if (fDatumRaw && !matchesDateFilter(h.datumZadani, fDatumRaw)) return false;
+        if (fKontakt && !kontakt.includes(fKontakt)) return false;
+        if (fPrurez && !prurez.includes(fPrurez)) return false;
+        if (fJmeno && !jmeno.includes(fJmeno)) return false;
+        if (fLis && lisNum !== fLis) return false;
+
+        return true;
+    });
+}
+
+function updateHistorySummary(rows) {
+    const el = document.getElementById("historySummary");
+    if (!el) return;
+
+    const totalMins = rows.reduce((sum, item) => {
+        const m = getDurationMinutes(item);
+        return sum + (typeof m === "number" && m > 0 ? m : 0);
+    }, 0);
+
+    el.innerText = `Záznamů: ${rows.length} | Celkem na lisu: ${formatDurationMinutes(totalMins)}`;
+}
+
+function renderHistoryTable() {
+    const tbody = document.getElementById("historyTableBody");
+    if (!tbody) return;
+
+    if (historieList.length === 0) {
+        updateHistorySummary([]);
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color: #94a3b8;">Žádná historie k zobrazení.</td></tr>';
+        return;
+    }
+
+    const filtered = getFilteredHistory();
+    updateHistorySummary(filtered);
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color: #94a3b8;">Žádné záznamy neodpovídají filtru.</td></tr>';
+        return;
+    }
+
+    let html = "";
+    filtered.forEach(h => {
+        const doba = getDobaNaLisu(h);
+        html += `
+            <tr>
+                <td><b>${h.datumZadani || "---"}</b></td>
+                <td><b>${h.kontakt || "---"}</b></td>
+                <td>${h.prurez || "---"}</td>
+                <td>${h.jmeno || "---"}</td>
+                <td>LIS ${h.lis || "---"}</td>
+                <td>${h.timeZadani || "---"}</td>
+                <td>${h.timeNaLisu || "---"}</td>
+                <td>${h.timeOdejmuti || "---"}</td>
+                <td style="color:#34d399;font-weight:700;">${doba}</td>
+            </tr>
+        `;
+    });
+
+    tbody.innerHTML = html;
+}
+
+window.renderHistoryTable = renderHistoryTable;
+
+window.applyHistoryFilters = function() {
+    quickRangeMode = "all";
+    renderHistoryTable();
+};
+
+window.applyQuickDateFilter = function(mode) {
+    quickRangeMode = mode;
+    const datumInput = document.getElementById("filterDatum");
+    if (datumInput) {
+        datumInput.value = mode === "today" ? dateNow() : "";
+    }
+    renderHistoryTable();
+};
+
+window.resetHistoryFilters = function() {
+    quickRangeMode = "all";
+    ["filterDatum", "filterKontakt", "filterPrurez", "filterJmeno", "filterLis"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+    renderHistoryTable();
+};
+
+document.querySelectorAll(".historyFilters input").forEach(inp => {
+    inp.addEventListener("input", () => {
+        quickRangeMode = "all";
+        renderHistoryTable();
+    });
+    inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            window.applyHistoryFilters();
+        }
+    });
+});
+
+const filterLisSelect = document.getElementById("filterLis");
+if (filterLisSelect) {
+    filterLisSelect.addEventListener("change", () => {
+        if (quickRangeMode === "24h") quickRangeMode = "all";
+        renderHistoryTable();
+    });
+}
+
+function renderAll() {
+    renderCards("rowTop", "rowBottom", false);
+    renderCards("prodTop", "prodBottom", true);
+
+    renderQueue("queueList", true);
+    renderQueue("prodQueue", false);
+}
+
+
+/* ================= EXPORT DO EXCELU (ŘÁDKOVÝ CSV) ================= */
+
+function escapeCsvCell(value) {
+    const str = String(value ?? "").replace(/"/g, '""');
+    return `"${str}"`;
+}
+
+window.exportHistoryToExcel = function() {
+    const rows = getFilteredHistory();
+    if (rows.length === 0) {
+        alert("Žádné záznamy k exportu.");
+        return;
+    }
+
+    const headers = [
+        "Datum zadání",
+        "Kontakt",
+        "Průřez",
+        "Jméno",
+        "Lis",
+        "Čas zadání",
+        "Čas na lisu",
+        "Čas odejmutí",
+        "Doba na lisu"
+    ];
+
+    const lines = [
+        headers.map(escapeCsvCell).join(";"),
+        ...rows.map(item => [
+            item.datumZadani || "",
+            item.kontakt || "",
+            item.prurez || "",
+            item.jmeno || "",
+            item.lis ? `LIS ${item.lis}` : "",
+            item.timeZadani || "",
+            item.timeNaLisu || "",
+            item.timeOdejmuti || "",
+            getDobaNaLisu(item)
+        ].map(escapeCsvCell).join(";"))
+    ];
+
+    const bom = "\uFEFF";
+    const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `historie_lisy_${dateNow().replace(/\./g, "-")}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+};
+
+
+/* ================= EXPORT DO XML ================= */
+
+window.exportToXML = function() {
+    if (historieList.length === 0) {
+        alert("Historie je prázdná.");
+        return;
+    }
+
+    let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<historie>\n';
+    historieList.forEach(item => {
+        xml += `  <zaznam>\n`;
+        xml += `    <datumZadani>${item.datumZadani || ""}</datumZadani>\n`;
+        xml += `    <kontakt>${item.kontakt || ""}</kontakt>\n`;
+        xml += `    <prurez>${item.prurez || ""}</prurez>\n`;
+        xml += `    <jmeno>${item.jmeno || ""}</jmeno>\n`;
+        xml += `    <lis>${item.lis || ""}</lis>\n`;
+        xml += `    <timeZadani>${item.timeZadani || ""}</timeZadani>\n`;
+        xml += `    <timeNaLisu>${item.timeNaLisu || ""}</timeNaLisu>\n`;
+        xml += `    <timeOdejmuti>${item.timeOdejmuti || ""}</timeOdejmuti>\n`;
+        xml += `    <dobaNaLisu>${getDobaNaLisu(item)}</dobaNaLisu>\n`;
+        xml += `  </zaznam>\n`;
+    });
+    xml += '</historie>';
+
+    const blob = new Blob([xml], { type: 'text/xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `historie_lisy_${new Date().toISOString().slice(0, 10)}.xml`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+};
+
+
+/* ================= INICIALIZACE QR ================= */
+
+const currentUrl = window.location.href.split('#')[0] + "#requests";
+const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentUrl)}`;
+
+const qrSetup = document.getElementById("qrCodeImg");
+if (qrSetup) qrSetup.src = qrUrl;
+
+const qrProd = document.getElementById("prodQrCodeImg");
+if (qrProd) qrProd.src = qrUrl;
+
+if (window.location.hash === "#requests") {
+    window.requestsMode();
+}
+
+
+/* ================= JEMNÉ SNĚŽENÍ ================= */
+(function initSnow() {
+    const canvas = document.getElementById("snowCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    const flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.9,
+        speedY: Math.random() * 0.8 + 0.3,
+        drift: Math.random() * 0.6 - 0.3,
+        alpha: Math.random() * 0.42 + 0.15
+    }));
+
+    function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        flakes.forEach(f => {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(248, 250, 252, ${f.alpha})`;
+            ctx.fill();
+
+            f.y += f.speedY;
+            f.x += f.drift;
+
+            if (f.y > height) {
+                f.y = -4;
+                f.x = Math.random() * width;
+            }
+            if (f.x > width) f.x = 0;
+            if (f.x < 0) f.x = width;
+        });
+        requestAnimationFrame(drawSnow);
+    }
+
+    drawSnow();
+})();
+
+</script>
+</body>
+</html>
